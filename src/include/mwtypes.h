@@ -268,7 +268,7 @@ typedef uint32_t		MWTIMEOUT;	/* timeout value */
 /* max char height/width must be >= 16 and a multiple of sizeof(MWIMAGEBITS)*/
 #define MAX_CHAR_HEIGHT	128			/* maximum text bitmap height*/
 #define MAX_CHAR_WIDTH	128			/* maximum text bitmap width*/
-#define MIN_MWCOORD ((MWCOORD) (1 << ((sizeof(MWCOORD)*8)-1))) /* min coordinate value*/
+#define MIN_MWCOORD ((MWCOORD) (1U << ((sizeof(MWCOORD)*8)-1))) /* min coordinate value*/
 #define MAX_MWCOORD ((MWCOORD) ~(MIN_MWCOORD))	/* max coordinate value*/
 
 #ifndef TRUE
