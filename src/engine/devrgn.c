@@ -1512,7 +1512,7 @@ MWCLIPREGION *
 GdAllocBitmapRegion(MWIMAGEBITS *bitmap, MWCOORD width,	MWCOORD height)
 {
 	MWRECT		rect;
-	MWIMAGEBITS	bits = bitmap[0];
+	MWIMAGEBITS	bits = 0;	/* loaded per word below; bitmap may be NULL */
 	MWCLIPREGION *	rgn;
 	int 		x, y, inrect = 0, bitnum = 0, i = 0;
 
