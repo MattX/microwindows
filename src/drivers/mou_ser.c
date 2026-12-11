@@ -233,12 +233,10 @@ MOU_Open(MOUSEDEVICE *pmd)
 
 	if(cfgetispeed(&termios) != B1200)
 		cfsetispeed(&termios, B1200);
-#if _MINIX
+#if _MINIX || !defined(CBAUD)	/* CBAUD is not defined on BSD/macOS */
 	if(cfgetospeed(&termios) != B1200)
 		cfsetospeed(&termios, B1200);
-#endif
-
-#if !_MINIX
+#else
 	termios.c_cflag &= ~CBAUD;
 	termios.c_cflag |= B1200;
 #endif

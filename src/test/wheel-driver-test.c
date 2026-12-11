@@ -1,6 +1,6 @@
 #include <stdint.h>
 #include <sys/ioctl.h>
-#include "../src/drivers/mou_ser.c"
+#include "../drivers/mou_ser.c"
 #undef NDEBUG
 #include <assert.h>
 int GdError(const char *fmt, ...) { (void)fmt; return 0; }
