@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit-tests:
+    name: Unit tests (${{ matrix.os }}, ASan+UBSan)
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run tests
+        run: make -C src/test test SANITIZE=1
+
+  build-linux-x11:
+    name: Build (config.linux-X11)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libx11-dev libxext-dev libxinerama-dev \
+            libpng-dev libfreetype-dev zlib1g-dev
+      - name: Build
+        working-directory: src
+        run: make -j"$(nproc)" CONFIG="$PWD/Configs/config.linux-X11"
