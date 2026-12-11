@@ -106,7 +106,7 @@ static int		right;		/* redefined */
 
 static unsigned char	*bp;		/* buffer pointer */
 static int		nbytes;		/* number of bytes left */
-static int		(*parse)();	/* parse routine */
+static int		(*parse)(int);	/* parse routine */
 
 /*
  * NOTE: max_bytes can't be larger than 1 mouse read packet or select() can fail,
