@@ -20,6 +20,21 @@ MWCOORD clipmaxy;		/* maximum y value of cache rectangle */
 static MWBOOL	clipresult;	/* whether clip rectangle is plottable */
 MWCLIPREGION *clipregion = NULL;
 
+/* Make a visible clip rectangle the cache, clamped to the device area.
+ * The clip region's rectangles are not clipped to the device, and a
+ * visible cache that extends off-screen would let GdClipArea report
+ * CLIP_VISIBLE for areas outside the framebuffer.
+ */
+static void
+setvisiblecache(PSD psd, const MWRECT *rp)
+{
+  clipminx = MWMAX(rp->left, 0);
+  clipminy = MWMAX(rp->top, 0);
+  clipmaxx = MWMIN(rp->right, psd->xvirtres) - 1;
+  clipmaxy = MWMIN(rp->bottom, psd->yvirtres) - 1;
+  clipresult = TRUE;
+}
+
 /**
  * Set a clip region for future drawing actions.
  * Each pixel will be drawn only if lies in one or more of the contained
@@ -91,11 +106,7 @@ GdSetClipRegion(PSD psd, MWCLIPREGION *reg)
   /* There was at least one valid clip rectangle. Default the clip
    * cache to be the first clip rectangle.
    */
-  clipminx = clipregion->rects[0].left;
-  clipminy = clipregion->rects[0].top;
-  clipmaxx = clipregion->rects[0].right - 1;
-  clipmaxy = clipregion->rects[0].bottom - 1;
-  clipresult = TRUE;
+  setvisiblecache(psd, &clipregion->rects[0]);
 }
 
 
@@ -192,11 +203,7 @@ GdClipPoint(PSD psd,MWCOORD x,MWCOORD y)
    */
   for (rp = clipregion->rects; count-- > 0; rp++) {
 	if ((x >= rp->left) && (y >= rp->top) && (x < rp->right) && (y < rp->bottom)) {
-		clipminx = rp->left;
-		clipminy = rp->top;
-		clipmaxx = rp->right - 1;
-		clipmaxy = rp->bottom - 1;
-		clipresult = TRUE;
+		setvisiblecache(psd, rp);
 		GdCheckCursor(psd, x, y, x, y);
 		return TRUE;
 	}
