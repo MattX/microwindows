@@ -790,7 +790,9 @@ REGION_RegionOp(
      * have to worry about using too much memory. I hope to be able to
      * nuke the REALLOC() at the end of this function eventually.
      */
-    newReg->size = MWMAX(reg1->numRects,reg2->numRects) * 2;
+    /* use the saved counts: newReg->numRects was just zeroed, and newReg
+     * may be reg1 and/or reg2 */
+    newReg->size = MWMAX(r1End - r1, r2End - r2) * 2;
 
     if (! (newReg->rects = malloc( sizeof(MWRECT) * newReg->size )))
     {
@@ -1426,7 +1428,8 @@ REGION_SubtractO(MWCLIPREGION *pReg, MWRECT *r1, MWRECT *r1End,
 		pNextRect++;
 	    }
 	    r1++;
-	    left = r1->left;
+	    if (r1 != r1End)
+		left = r1->left;
 	}
     }
 
