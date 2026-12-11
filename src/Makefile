@@ -50,6 +50,10 @@ ifeq ($(TINYWIDGETS), Y)
 	$(MAKE) -C $(MW_DIR_SRC)/contrib/TinyWidgets 
 endif
 
+.PHONY: test
+test:
+	$(MAKE) -C $(MW_DIR_SRC)/test test
+
 .PHONY: realclean
 
 realclean: clean
