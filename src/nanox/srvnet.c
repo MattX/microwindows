@@ -571,10 +571,9 @@ GrPeekEventWrapper(void *r)
 	GsWrite(current_fd, &evt, sizeof(evt));
 	if(evt.type == GR_EVENT_TYPE_CLIENT_DATA) {
 		cde = (GR_EVENT_CLIENT_DATA *)&evt;
-		if(cde->data) {
+		/* not freed: the event is still queued, with this pointer*/
+		if(cde->data)
 			GsWrite(current_fd, cde->data, cde->datalen);
-			free(cde->data);
-		} cde->datalen = 0;
 	}
 	GsWrite(current_fd, &ret, sizeof(GR_CHAR));
 
