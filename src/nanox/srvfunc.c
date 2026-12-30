@@ -3649,7 +3649,7 @@ GrSetScreenSaverTimeout(GR_TIMEOUT timeout)
 }
 
 #if !SWIEROS
-#if MW_FEATURES_CLIENTDATA
+#if MW_FEATURE_CLIENTDATA
 void
 GrSetSelectionOwner(GR_WINDOW_ID wid, const char *typelist)
 {

@@ -96,7 +96,7 @@
 #ifndef MW_FEATURE_TINY
 #define MW_FEATURE_TINY 0	    /* =1 to drop various less-used features */
 #endif
-#if MW_FEAATURE_CLIENTDATA
+#ifndef MW_FEATURE_CLIENTDATA
 #define MW_FEATURE_CLIENTDATA 1 /* =1 for copy/paste support */
 #endif
 
